@@ -1,10 +1,10 @@
 情景：
-通过storm sql 处理 apache 日志。
-我们先模拟apache日志到 kafka 再通过storm sql 读取 kafka 中的数据进行处理
+通过 storm sql 处理 apache 日志。
+我们先模拟 apache 日志到 kafka 再通过 storm sql 读取 kafka 中的数据进行处理
 
 准备工作：
 
-1.创建测试需要的kafka topic
+1.创建测试需要的 kafka topic
 
 ```
 kafka-topics --create --topic apache-logs --zookeeper localhost:2181 --replication-factor 1 --partitions 5
@@ -12,7 +12,7 @@ kafka-topics --create --topic apache-errorlogs --zookeeper localhost:2181 --repl
 kafka-topics --create --topic apache-slowlogs --zookeeper localhost:2181 --replication-factor 1 --partitions 5
 ```
 
-2.创建python 依赖文件 requirements.txt ：
+2.创建 python 依赖文件 requirements.txt ：
 
 ```
 fake-factory==0.7.2
@@ -28,7 +28,7 @@ tzlocal==1.3.0
 * pip install -r requirements.txt
 ```
 
-3.创建模拟apache日志的python脚本 apache-fake-log-gen.py:
+3.创建模拟 apache 日志的 python 脚本 apache-fake-log-gen.py:
 
 ```python
 #!/usr/bin/python
@@ -47,7 +47,6 @@ from random import randrange
 #todo:
 # allow writing different patterns (Common Log, Apache Error log etc)
 # log rotation
-
 
 class switch(object):
     def __init__(self, value):
@@ -132,7 +131,7 @@ while (flag):
         flag = False if log_lines == 0 else True
 ```
 
-创建用于格式化apache 日志的python 脚本 parse-fake-log-gen-to-json-with-incrementing-id.py:
+创建用于格式化 apache 日志的 python 脚本 parse-fake-log-gen-to-json-with-incrementing-id.py:
 
 ```python
 import sys
@@ -162,7 +161,7 @@ while True:
 python apache-fake-log-gen.py -n 0 | python parse-fake-log-gen-to-json-with-incrementing-id.py | kafka-console-producer.sh --broker-list 172.24.8.94:6667,172.24.8.95:6667,172.24.8.96:6667 --topic apache-logs
 ```
 
-这时候我们使用kafka消费者命令查看检验数据是否已经写入topic
+这时候我们使用 kafka 消费者命令查看检验数据是否已经写入 topic：
 
 ```
 kafka-console-consumer --zookeeper localhost:2181 --topic apache-logs
@@ -174,7 +173,7 @@ kafka-console-consumer --zookeeper localhost:2181 --topic apache-logs
 {"TIME_US": "757467", "REQUEST_FIRST_LINE": "GET /wp-content HTTP/1.0", "REQUEST_METHOD": "GET", "RESPONSE_BYTES_CLF": "4988", "TIME_RECEIVED_ISOFORMAT": "2021-06-30T22:02:53", "TIME_RECEIVED_TZ_ISOFORMAT": "2021-06-30T22:02:53-07:00", "REQUEST_HTTP_VER": "1.0", "REQUEST_HEADER_USER_AGENT__BROWSER__FAMILY": "Firefox", "REQUEST_HEADER_USER_AGENT__IS_MOBILE": false, "REQUEST_HEADER_USER_AGENT__BROWSER__VERSION_STRING": "3.6.13", "REQUEST_URL_FRAGMENT": "", "REQUEST_HEADER_USER_AGENT": "Mozilla/5.0 (X11; Linux x86_64; rv:1.9.7.20) Gecko/2010-10-13 13:52:34 Firefox/3.6.13", "REQUEST_URL_SCHEME": "", "REQUEST_URL_PATH": "/wp-content", "REQUEST_URL_QUERY_SIMPLE_DICT": {}, "TIME_RECEIVED_UTC_ISOFORMAT": "2021-07-01T05:02:53+00:00", "REQUEST_URL_QUERY_DICT": {}, "STATUS": "200", "REQUEST_URL_NETLOC": "", "REQUEST_URL_QUERY_LIST": [], "REQUEST_URL_QUERY": "", "REQUEST_URL_USERNAME": null, "REQUEST_HEADER_USER_AGENT__OS__VERSION_STRING": "", "REQUEST_URL_HOSTNAME": null, "REQUEST_HEADER_USER_AGENT__OS__FAMILY": "Linux", "REQUEST_URL": "/wp-content", "ID": 904128, "REQUEST_HEADER_REFERER": "http://white.com/terms/", "REQUEST_URL_PORT": null, "REQUEST_URL_PASSWORD": null, "TIME_RECEIVED": "[30/Jun/2021:22:02:53 -0700]", "REMOTE_IP": "88.203.90.62"}
 ```
 
-4.我们创建用于处理apache日志的storm sql文件： test.sql:
+4.我们创建用于处理 apache 日志的 storm sql文件：test.sql:
 
 ```sql
 CREATE EXTERNAL TABLE APACHE_LOGS (ID INT PRIMARY KEY, REMOTE_IP VARCHAR, REQUEST_URL VARCHAR, REQUEST_METHOD VARCHAR, STATUS VARCHAR, REQUEST_HEADER_USER_AGENT VARCHAR, TIME_RECEIVED_UTC_ISOFORMAT VARCHAR, TIME_US DOUBLE) LOCATION 'kafka://172.24.8.94:2181,172.24.8.95:2181,172.24.8.96:2181/brokers?topic=apache-logs'
@@ -184,14 +183,13 @@ INSERT INTO APACHE_ERROR_LOGS SELECT ID, REMOTE_IP, REQUEST_URL, REQUEST_METHOD,
 
 并将 test.sql 上传到UDP资源中。
 
-
-5.我们在流任务开发中创建一个storm sql 类型的流任务。在sql文件处选择我们刚刚上传test.sql,在mvn依赖处填写如下依赖：
+5.我们在流任务开发中创建一个 storm sql 类型的流任务。在sql文件处选择我们刚刚上传 test.sql ,在 mvn 依赖处填写如下依赖：
 
 ```
 "org.apache.storm:storm-sql-kafka:1.1.0,org.apache.storm:storm-kafka:1.1.0,org.apache.kafka:kafka_2.10:0.8.2.2^org.slf4j:slf4j-log4j12,org.apache.kafka:kafka-clients:0.8.2.2"
 ```
 
-保存参数后，我们执行流任务。 这时候我们可以在Strom UI上查看到该任务。使用kafka 消费者命令可以查看storm sql 处理后的数据：
+保存参数后，我们执行流任务。 这时候我们可以在 Strom UI上查看到该任务。使用 kafka 消费者命令可以查看 storm sql 处理后的数据：
 
 ```
 kafka-console-consumer --zookeeper localhost:2181 --topic apache-error-logs
@@ -200,4 +198,4 @@ kafka-console-consumer --zookeeper localhost:2181 --topic apache-error-logs
 ...
 ```
 
-本demo来源官方实例：http://storm.apache.org/releases/1.1.0/storm-sql-example.html
+本 demo 来源官方实例：http://storm.apache.org/releases/1.1.0/storm-sql-example.html
