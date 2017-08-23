@@ -59,6 +59,7 @@ mvn clean package -pl examples -am
 
 3. 在 `数据开发 -> 工作流开发`内新建工作流. 如下:
 
+![新建工作流](https://github.com/baifendian/UdpDemo/blob/develop/docs/imags/workflow/createWorkflow.png)
 ![新建工作流](https://github.com/baifendian/UdpDemo/tree/develop/docs/imags/workflow/createWorkflow.png)
 
 ![新建工作流](https://github.com/baifendian/udp-demo/tree/develop/docs/imags/workflow/createWorkflow.png)
