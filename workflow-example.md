@@ -12,8 +12,6 @@ Hive节点计算TopN，topN中的N作为用户自定义参数可以配置
 
 # 准备工作
 
-![调度流程图](https://github.com/baifendian/swordfish/blob/develop/docs/fault_tolerance.png)
-
 1. 外部mysql数据库及表
 
 执行如下SQL，创建库及授权
