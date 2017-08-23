@@ -61,6 +61,8 @@ mvn clean package -pl examples -am
 
 ![新建工作流](https://github.com/baifendian/udp-demo/tree/develop/docs/imags/workflow/createWorkflow.png)
 
+![新建工作流](https://github.com/baifendian/udp-demo/tree/develop/docs/imags/workflow/createWorkflow.png)
+
 4. 双击打开工作流，解锁后，添加导入节点
 
 ![添加导入节点](../../docs/imags/workflow/addMysqlImp.png)
