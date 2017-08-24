@@ -36,14 +36,20 @@
 
 ![过滤节点](https://github.com/baifendian/udp-demo/blob/develop/docs/imags/etl/output.png)
 
-7. **生成SQL**
+7. **节点依赖**
+
+根据节点先后顺序，进行节点依赖设置。
+
+![节点依赖](https://github.com/baifendian/udp-demo/blob/develop/docs/imags/etl/dep.png)
+
+8. **生成SQL**
 
 点击`生成ETL语句`按钮，生成ETL SQL。
 
-8. **运行**
+9. **运行**
 
 点击运行，运行工作流。详情可以参考[场景二](https://github.com/baifendian/udp-demo/wiki/workflow-example)
 
-9. **发布**
+10. **发布**
 
 点击发布，发布工作流。详情可以参考[场景二](https://github.com/baifendian/udp-demo/wiki/workflow-example)
