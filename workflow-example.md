@@ -121,6 +121,8 @@ INSERT INTO top_n SELECT country, city, max(average_temperature) max_temp FROM m
 节点参数及依赖设置完成后，可以运行工作流，进行测试.
 
 运行结束后，可以在运维中心查看运行结果。如果发现运行失败，可以通过节点日志，查看失败原因，进行修改。日志查看如下：
+
+![日志查看](https://github.com/baifendian/udp-demo/blob/develop/docs/imags/workflow/log.png)
                   
 重复上述步骤，直到运行成功
 
