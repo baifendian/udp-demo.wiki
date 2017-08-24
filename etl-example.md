@@ -24,26 +24,26 @@
 
 ![排行节点](https://github.com/baifendian/udp-demo/blob/develop/docs/imags/etl/sort.png)
 
-4. **创建过滤节点**
+5. **创建过滤节点**
 
 创建过滤节点`只取较大的`，编辑节点详情，在`端口`选项内编辑字段，在`过滤`选项卡内，添加过滤规则。
 
 ![过滤节点](https://github.com/baifendian/udp-demo/blob/develop/docs/imags/etl/filter.png)
 
-4. **创建输出节点**
+6. **创建输出节点**
 
 创建输出节点`output`，编辑节点详情，在`端口`选项内编辑字段，在`前后处理`选项卡内，添加输出规则。
 
 ![过滤节点](https://github.com/baifendian/udp-demo/blob/develop/docs/imags/etl/output.png)
 
-4. **生成SQL**
+7. **生成SQL**
 
 点击`生成ETL语句`按钮，生成ETL SQL。
 
-4. **运行**
+8. **运行**
 
 点击运行，运行工作流。详情可以参考[场景二](https://github.com/baifendian/udp-demo/wiki/workflow-example)
 
-4. **发布**
+9. **发布**
 
 点击发布，发布工作流。详情可以参考[场景二](https://github.com/baifendian/udp-demo/wiki/workflow-example)
