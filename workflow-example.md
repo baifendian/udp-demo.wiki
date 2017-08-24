@@ -1,18 +1,25 @@
 # 场景说明：
 
-使用UDP平台，演示如何根据mysql数据库内数据，计算全球最热的城市TopN，并将结果自动存储到MongoDB。
+>使用UDP平台，演示如何根据mysql数据库内数据，计算全球最热的城市TopN，并将结果自动存储到MongoDB。
+
 步骤如下：
 
-导入节点将数据从mysql内导入到UDP内HDFS上
-MR 数据清洗校正
-shell节点将结果
-Hive节点计算TopN，topN中的N作为用户自定义参数可以配置
-导出节点将数据从Hive表内导出到外部MongoDB数据库
-设置UDP调度，每日凌晨2点，自动运行。
+1. **导入节点将数据从mysql内导入到UDP内HDFS上**
+
+1. **MR 数据清洗校正**
+
+1. **shell节点将结果**
+
+1. **Hive节点计算TopN，topN中的N作为用户自定义参数可以配置**
+
+1. **导出节点将数据从Hive表内导出到外部MongoDB数据库**
+
+1. **设置UDP调度，每日凌晨2点，自动运行。**
+
 
 # 准备工作
 
-1. 外部mysql数据库及表
+1. **外部mysql数据库及表**
 
 执行如下SQL，创建库及授权
 
@@ -37,9 +44,11 @@ CREATE TABLE `global_land_temperatures_by_city` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8
 ```
 
-2. MongoDB数据库
+2. **MongoDB数据库**
 
-3. MR计算jar资源
+准备好MongoDB服务
+
+3. **MR计算jar资源**
 
 在项目根目录下，执行，如下命令
 
@@ -49,13 +58,11 @@ mvn clean package -pl examples -am
 
 在{udp_demo_home}/examples/target目录下，会有examples-{version}.jar文件，该jar内包含了MR class.
 
-
-
 # UDP配置
 
-1. 添加数据源将mysql及mongoDB地址，按[数据源配置](../../docs/dataSource/dataSource.md)添加UDP数据源, 假设添加的数据源名称为 `udp_demo_mysql` 和 `udp_demo_mongo`
+1. 添加数据源将mysql及mongoDB地址，按[数据源配置](https://github.com/baifendian/udp-demo/blob/develop/docs/dataSource/dataSource.md)添加UDP数据源, 假设添加的数据源名称为 `udp_demo_mysql` 和 `udp_demo_mongo`
 
-2. 将编译好的MR jar通过[资源管理](../../docs/resource/)上传到UDP平台内，假设资源名称为 `mr_jar`
+2. 将编译好的MR jar通过[资源管理](https://github.com/baifendian/udp-demo/blob/develop/docs/resource/)上传到UDP平台内，假设资源名称为 `mr_jar`
 
 3. 在 `数据开发 -> 工作流开发`内新建工作流. 如下:
 
