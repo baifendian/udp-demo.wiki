@@ -2,13 +2,6 @@
 
 > 使用 Spark 流任务, 从 Socket 端口读取消息并写到控制台
 
-步骤如下
-
-1. **编译代码**
-
-1. **启动socket服务端**
-
-1. **启动spark stream**
 
 # 具体步骤
 
@@ -22,21 +15,21 @@ mvn clean package -pl examples -am
 
 在{udp_demo_home}/examples/target目录下，会有examples-{version}.jar文件，该jar内的`com.baifendian.udp.example.spark.JavaCustomReceiver`为spark streaming类。
 
-1. **UDP上传资源**
+2. **UDP上传资源**
 
 在UDP系统的`数据开发->资源管理`将examples-{version}.jar文件上传到UDP系统内。
 
-1. **新建UDP spark流任务**
+3. **新建UDP spark流任务**
 
 在UDP系统的`数据开发->流任务开发`页面，新建SPARK任务
 
-1. **配置HDFS权限**
+4. **配置HDFS权限**
 
 由于spark yarn模式需要HDFS权限，在UDP系统 `数据管理->权限管理->策略管理` 里添加HDFS策略。
 
 将hdfs的`/user/u_bloxy/` 路径权限分配给u_bloxy用户
 
-1. **启动socket服务**
+5. **启动socket服务**
 
 使用linux自带程序nc，作为socket服务端。端口为19999，命令如下：
 
@@ -44,11 +37,11 @@ mvn clean package -pl examples -am
 nc -lk 19999
 ```
 
-1. **启动UDP spark流任务**
+6. **启动UDP spark流任务**
 
 在UDP系统的`数据开发->流任务开发`页面，在流任务操作里，启动流任务。
 
-1 **输入数据**
+7 **输入数据**
 
 在nc窗口输入数据，如下：
 ```
