@@ -69,3 +69,5 @@ Time: 1504235757000 ms
 Time: 1504235758000 ms
 -------------------------------------------
 ```
+
+本实例参考，[官方例子](https://github.com/apache/spark/blob/v2.2.0/examples/src/main/scala/org/apache/spark/examples/streaming/CustomReceiver.scala)
