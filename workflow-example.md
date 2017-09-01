@@ -138,8 +138,6 @@ INSERT INTO top_n SELECT country, city, max(average_temperature) max_temp FROM m
 
 ![调度设置](https://github.com/baifendian/udp-demo/blob/develop/docs/imags/workflow/setSchedule.png)
 
-![设置调度信息](https://github.com/baifendian/udp-demo/blob/develop/docs/imags/workflow/schedule.png)
-
 14. **上线**
 
 调度设置成功后，便可以上线。这样，整个工作流，便会按照调度设置的，进行自动调度运行了
