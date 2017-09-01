@@ -41,7 +41,7 @@ nc -lk 19999
 
 在UDP系统的`数据开发->流任务开发`页面，在流任务操作里，启动流任务。
 
-7 **输入数据**
+7. **输入数据**
 
 在nc窗口输入数据，如下：
 ```
@@ -49,6 +49,16 @@ $ nc -lk 9999
 This is a spark test.
 This is a spark test2.
 This is a spark test3.
+```
+
+8. **输出数据**
+
+```
+-------------------------------------------
+Time: 1504248782000 ms
+-------------------------------------------
+This is a spark test.
+This is a spark test2.
 ```
 
 本实例参考，[官方例子](https://github.com/apache/spark/blob/v2.2.0/examples/src/main/scala/org/apache/spark/examples/streaming/CustomReceiver.scala)
