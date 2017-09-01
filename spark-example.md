@@ -12,7 +12,7 @@
 
 # 具体步骤
 
-* **编译spark stream源码**
+1. **编译spark stream源码**
 
 在项目根目录下，执行，如下命令
 
@@ -22,21 +22,33 @@ mvn clean package -pl examples -am
 
 在{udp_demo_home}/examples/target目录下，会有examples-{version}.jar文件，该jar内的`com.baifendian.udp.example.spark.JavaCustomReceiver`为spark streaming类。
 
-* **启动socket服务**
+1. **UDP上传资源**
 
-使用linux自带程序nc，作为socket服务端。假设端口为9999，命令如下：
+在UDP系统的`数据开发->资源管理`将examples-{version}.jar文件上传到UDP系统内。
+
+1. **新建UDP spark流任务**
+
+在UDP系统的`数据开发->流任务开发`页面，新建SPARK任务
+
+1. **配置HDFS权限**
+
+由于spark yarn模式需要HDFS权限，在UDP系统 `数据管理->权限管理->策略管理` 里添加HDFS策略。
+
+将hdfs的`/user/u_bloxy/` 路径权限分配给u_bloxy用户
+
+1. **启动socket服务**
+
+使用linux自带程序nc，作为socket服务端。端口为19999，命令如下：
 
 ```
-nc -lk 9999
+nc -lk 19999
 ```
 
-* **启动spark stream**
+1. **启动UDP spark流任务**
 
-```
-spark-submit   --class com.baifendian.udp.example.spark.JavaCustomReceiver  --master local[*] /opt/udp/tmp/examples-1.0-SNAPSHOT/lib/examples-1.0-SNAPSHOT.jar localhost 9999 2>/dev/null
-```
+在UDP系统的`数据开发->流任务开发`页面，在流任务操作里，启动流任务。
 
-* **输入数据**
+1 **输入数据**
 
 在nc窗口输入数据，如下：
 ```
@@ -44,30 +56,6 @@ $ nc -lk 9999
 This is a spark test.
 This is a spark test2.
 This is a spark test3.
-```
-
-在spark streaming窗口，可以看到如下结果：
-
-```
-Time: 1504235754000 ms
--------------------------------------------
-This is a spark test.
-
--------------------------------------------
-Time: 1504235755000 ms
--------------------------------------------
-This is a spark test2.
--------------------------------------------
-Time: 1504235756000 ms
--------------------------------------------
-This is a spark test3.
--------------------------------------------
-Time: 1504235757000 ms
--------------------------------------------
-
--------------------------------------------
-Time: 1504235758000 ms
--------------------------------------------
 ```
 
 本实例参考，[官方例子](https://github.com/apache/spark/blob/v2.2.0/examples/src/main/scala/org/apache/spark/examples/streaming/CustomReceiver.scala)
