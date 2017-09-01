@@ -12,7 +12,7 @@
 
 # 具体步骤
 
-1. **编译spark stream源码**
+* **编译spark stream源码**
 
 在项目根目录下，执行，如下命令
 
@@ -22,7 +22,7 @@ mvn clean package -pl examples -am
 
 在{udp_demo_home}/examples/target目录下，会有examples-{version}.jar文件，该jar内的`com.baifendian.udp.example.spark.JavaCustomReceiver`为spark streaming类。
 
-1. **启动socket服务**
+* **启动socket服务**
 
 使用linux自带程序nc，作为socket服务端。假设端口为9999，命令如下：
 
@@ -30,13 +30,13 @@ mvn clean package -pl examples -am
 nc -lk 9999
 ```
 
-1. **启动spark stream**
+* **启动spark stream**
 
 ```
 spark-submit   --class com.baifendian.udp.example.spark.JavaCustomReceiver  --master local[*] /opt/udp/tmp/examples-1.0-SNAPSHOT/lib/examples-1.0-SNAPSHOT.jar localhost 9999 2>/dev/null
 ```
 
-1. **输入数据**
+* **输入数据**
 
 在nc窗口输入数据，如下：
 ```
