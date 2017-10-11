@@ -1,21 +1,13 @@
-# 场景说明：
-
->使用UDP平台，演示如何根据mysql数据库内数据，计算全球最热的城市TopN，并将结果自动存储到MongoDB。
+>说明：使用UDP平台，演示如何根据mysql数据库内数据，计算全球最热的城市TopN，并将结果自动存储到MongoDB。
 
 步骤如下：
 
 1. **导入节点将数据从mysql内导入到UDP内HDFS上**
-
 1. **MR 数据清洗校正**
-
 1. **shell节点将结果**
-
 1. **Hive节点计算TopN，topN中的N作为用户自定义参数可以配置**
-
 1. **导出节点将数据从Hive表内导出到外部MongoDB数据库**
-
 1. **设置UDP调度，每日凌晨2点，自动运行**
-
 
 # 准备工作
 
@@ -141,4 +133,3 @@ INSERT INTO top_n SELECT country, city, max(average_temperature) max_temp FROM m
 14. **上线**
 
 调度设置成功后，便可以上线。这样，整个工作流，便会按照调度设置的，进行自动调度运行了
-
