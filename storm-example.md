@@ -1,5 +1,5 @@
-情景：
-通过 storm sql 处理 apache 日志。
+> 说明：通过 storm sql 处理 apache 日志。
+
 我们先模拟 apache 日志到 kafka 再通过 storm sql 读取 kafka 中的数据进行处理
 
 准备工作：
