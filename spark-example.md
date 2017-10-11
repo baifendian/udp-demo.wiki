@@ -17,11 +17,23 @@ mvn clean package -pl examples -am
 
 2. **UDP上传资源**
 
-在UDP系统的`数据开发->资源管理`将examples-{version}.jar文件上传到UDP系统内。
+在UDP系统的`数据开发->资源管理`将examples-{version}.jar文件上传到UDP系统内。资源名称为: `spark_demo`
 
 3. **新建UDP spark流任务**
 
 在UDP系统的`数据开发->流任务开发`页面，新建SPARK任务
+
+`固定参数:` 参数说明：
+
+1. 流任务类型：选spark
+2. 主jar：选择`spark_demo.jar`
+3. 运行主class: com.baifendian.udp.example.spark.JavaCustomReceiver
+
+`参数设置:` 参数说明：
+
+在`参数设置:`添加两个参数，分布为nc程序执行主机名和端口。
+
+![pic](https://github.com/baifendian/udp-demo/blob/develop/docs/imags/streaming/streaming_conf.png)
 
 4. **配置HDFS权限**
 
