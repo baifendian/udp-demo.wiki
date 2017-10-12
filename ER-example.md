@@ -28,10 +28,15 @@
 
 点击执行，创建成功
 
-# 4. 数据视图
+# 4. 导入数据并查询
+详见[导入数据并查询](https://github.com/baifendian/udp-demo/wiki/Import-example)
+
+# 5. 数据视图
+> 说明:数据视图里面的数据依赖统计任务工作流的调度，调度设置参考《UDP安装部署手册》。待调度正确执行完成后才能查看数据视图数据
+
 在数据视图-概览页面中，可以查看该租户中hive表的存储top、项目数、总表数、工作流数等相关信息
 ![数据视图](https://github.com/baifendian/udp-demo/blob/develop/docs/imags/erModel/tableView.png)
 
-# 5. 数据地图
+# 6. 数据地图
 在数据视图-数据地图页面中，可以查看hive表的属性信息、字段信息、数据样例、存储信息、分区信息、产出信息、变更历史和血缘分析信息
 ![数据地图](https://github.com/baifendian/udp-demo/blob/develop/docs/imags/erModel/tableMap.png)
