@@ -7,10 +7,15 @@
 ![新增规则](https://github.com/baifendian/udp-demo/blob/develop/docs/imags/dq/rule.png)
 我们配置如下三个规则：
 值域检验规则
+
 ![新增规则](https://github.com/baifendian/udp-demo/blob/develop/docs/imags/dq/table1.png)
+
 非空检验规则
+
 ![新增规则](https://github.com/baifendian/udp-demo/blob/develop/docs/imags/dq/table2.png)
+
 数据量检验
+
 ![新增规则](https://github.com/baifendian/udp-demo/blob/develop/docs/imags/dq/table3.png)
 
 # 2. 配置数据质量执行设置
