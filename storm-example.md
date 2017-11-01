@@ -76,3 +76,8 @@ kafka-verifiable-producer.sh --topic ${TOPIC} --broker-list ${BROKER_LIST} --max
 
 6.**查看Storm-ui**
 模拟发送数据成功后，进入Storm-ui, 选择`test_topology`这个拓扑, 再点击进入`test_bolt`, 点击任意Executors下的`Port`按钮, 查看实时日志即可，如图所示：
+
+![topology](https://github.com/kiddingbaby/picture/blob/master/topology.png)
+![bolt](https://github.com/kiddingbaby/picture/blob/master/bolt.png)
+![port](https://github.com/kiddingbaby/picture/blob/master/port.png)
+![log](https://github.com/kiddingbaby/picture/blob/master/log.png)
