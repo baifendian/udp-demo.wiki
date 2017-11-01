@@ -3,6 +3,15 @@
 # 1. 配置数据质量规则
 在数据管理-数据质量中选择“规则配置”，如下：
 ![规则配置](https://github.com/baifendian/udp-demo/blob/develop/docs/imags/dq/dqRule.png)
+进入规则页面后，可以选择“列级规则”、“表级规则”和“库级规则”，点击“新增规则”按钮：
+![新增规则](https://github.com/baifendian/udp-demo/blob/develop/docs/imags/dq/rule.png)
+我们配置如下三个规则：
+值域检验规则
+![新增规则](https://github.com/baifendian/udp-demo/blob/develop/docs/imags/dq/table1.png)
+非空检验规则
+![新增规则](https://github.com/baifendian/udp-demo/blob/develop/docs/imags/dq/table2.png)
+数据量检验
+![新增规则](https://github.com/baifendian/udp-demo/blob/develop/docs/imags/dq/table3.png)
 
 # 2. 配置数据质量执行设置
 在数据管理-数据质量中选择“执行设置”，进行如下配置：
