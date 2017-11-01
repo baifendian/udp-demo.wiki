@@ -17,18 +17,20 @@ mvn clean package -pl examples -am
 ```
 
 在{udp_demo_home}/examples/target目录下，会有examples-{version}.jar文件，该jar内的`com.baifendian.udp.example.storm.TestTopology`为Storm的测试拓扑主类。
-在{udp_demo_home}/examples/classes目录下，会有storm-demo.properties文件，该文件为storm测试程序的配置文件。
+在{udp_demo_home}/examples/classes目录下，会有storm_demo.properties文件，该文件为storm测试程序的配置文件。
 
 修改配置文件的kafka集群地址，topic名称（test）以及group id（任意）：
-<code>
-	bootstrap.servers=bgs-8p80-udp-01.bfdabc.com:6667,bgs-8p81-udp-02.bfdabc.com:6667,bgs-8p82-udp-03.bfdabc.com:6667,bgs-8p84-udp-05.bfdabc.com:6667,bgs-8p86-udp-07.bfdabc.com:6667
-	kafka.topic=test
-	group.id=test_group_1
-</code>
+```.properties
+bootstrap.servers=bgs-8p80-udp-01.bfdabc.com:6667,bgs-8p81-udp-02.bfdabc.com:6667,bgs-8p82-udp-03.bfdabc.com:6667,bgs-8p84-udp-05.bfdabc.com:6667,bgs-8p86-udp-07.bfdabc.com:6667
+kafka.topic=test
+group.id=test_group_1
+```
 
 3.**UDP上传资源**
 
-在UDP系统的`数据开发->资源管理`将examples-{version}.jar文件上传到UDP系统内，资源名称为: `storm_demo.jar`；再将storm-demo.properties文件上传到UDP系统内，资源名称为: `storm-demo.properties`
+在UDP系统的`数据开发->资源管理`
+examples-{version}.jar文件上传到UDP系统内，资源名称为: `storm_demo.jar`
+storm_demo.properties文件上传到UDP系统内，资源名称为: `storm_demo.properties`
 
 4.**新建UDP storm流任务**
 
@@ -36,11 +38,11 @@ mvn clean package -pl examples -am
 
 `固定参数:` 参数说明：
 
-1. 流任务类型：选storm
+1. 流任务类型：`storm`
 2. 主jar：选择`storm_demo.jar`
-3. 运行主class: com.baifendian.udp.example.storm.TestTopology
-4. 任务名称: test_topology
-5. 主class参数：@resource_reference{storm-demo.properties}
+3. 运行主class: `com.baifendian.udp.example.storm.TestTopology`
+4. 任务名称: `test_topology`
+5. 主class参数：`@resource_reference{storm_demo.properties}`
 
 5.**模拟发送数据到kafka的topic**
 脚本如下: demo-send.sh
