@@ -1,7 +1,5 @@
 > 说明：通过 storm 读取 Kafka指定topic的消息, 并写入Storm-ui
 
-我们先模拟 apache 日志到 kafka 再通过 storm sql 读取 kafka 中的数据进行处理
-
 准备工作：
 
 1.**创建测试需要的 kafka topic, 若已有该topic则不用创建**
