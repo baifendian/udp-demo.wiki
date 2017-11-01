@@ -62,12 +62,17 @@ This is a spark test3.
 
 8. **输出数据**
 
+在 spark history 界面，可以看到 driver 上面的输出：
+
 ```
 -------------------------------------------
 Time: 1504248782000 ms
 -------------------------------------------
 This is a spark test.
 This is a spark test2.
+This is a spark test2.
 ```
+
+![pic](https://github.com/baifendian/udp-demo/blob/develop/docs/imags/streaming/spark_history.png)
 
 本实例参考，[官方例子](https://github.com/apache/spark/blob/v2.2.0/examples/src/main/scala/org/apache/spark/examples/streaming/CustomReceiver.scala)
